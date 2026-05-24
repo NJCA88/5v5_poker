@@ -1,0 +1,320 @@
+.poker-table-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) 400px;
+    /* 5 hands + extra wide community cards column to fit all 5 cards */
+    grid-template-rows: auto 120px auto;
+    /* Reduced action row height */
+    gap: 12px 18px;
+    /* Increased vertical gap from 10px to 15px */
+    grid-template-areas:
+        "cpu1 cpu2 cpu3 cpu4 cpu5 ."
+        "act1 act2 act3 act4 act5 comm"
+        "plr1 plr2 plr3 plr4 plr5 .";
+
+    min-height: 350px;
+    width: 95vw;
+    /* Use viewport width to scale with screen */
+    max-width: 95vw;
+    /* Ensure table fits within viewport */
+    background: linear-gradient(135deg, #1e7e34 0%, #27ae60 50%, #1e7e34 100%);
+    border-radius: 180px;
+    border: 15px solid #8B4513;
+    /* Wood-colored border */
+    box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.3),
+        /* Inner shadow for depth */
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        /* Outer shadow */
+        inset 0 2px 0 rgba(255, 255, 255, 0.1);
+    /* Highlight on top edge */
+    padding: 15px 20px;
+    /* 15px vertical padding for spacing */
+    position: relative;
+    margin: 0 auto;
+    align-items: center;
+    justify-items: center;
+    align-content: start;
+    /* Pack rows at the top */
+}
+
+.community-row-overlay {
+    grid-area: comm;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.community-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.street-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #f1c40f;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cards-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-wrapper {
+    transition: transform 0.3s ease;
+}
+
+.new-card {
+    animation: cardPulse 1.5s ease-in-out;
+}
+
+@keyframes cardPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(241, 196, 15, 0);
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(241, 196, 15, 0.8);
+    }
+}
+
+.empty-community {
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+.single-hand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+}
+
+.single-hand.active-hand {
+    border-color: #f1c40f;
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
+    background: rgba(241, 196, 15, 0.1);
+}
+
+.single-hand.folded {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.hand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.hand-number {
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.dealer-button {
+    position: absolute;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background: white;
+    color: black;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hand-cards {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.hand-info {
+    font-size: 11px;
+    color: white;
+    text-align: center;
+}
+
+.hand-stack {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+
+.action-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    /* Ensure pots are above community cards */
+    position: relative;
+}
+
+.player-action-text {
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+}
+
+.action-text {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: bold;
+    font-size: 11px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.blind-text {
+    background: rgba(241, 196, 15, 0.3);
+    color: #f1c40f;
+    font-size: 11px;
+    border: 1px solid rgba(241, 196, 15, 0.5);
+}
+
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.pot-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    /* Darker background for visibility over cards */
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(241, 196, 15, 0.5);
+    margin: 5px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.pot-label {
+    font-size: 10px;
+    color: #bdc3c7;
+    text-transform: uppercase;
+}
+
+.pot-amount {
+    font-size: 16px;
+    font-weight: bold;
+    color: #f1c40f;
+}
+
+/* Pot Winner Animations */
+.pot-won-cpu {
+    animation: moveToCPU 0.6s ease-out forwards;
+}
+
+.pot-won-player {
+    animation: moveToPlayer 0.6s ease-out forwards;
+}
+
+@keyframes moveToCPU {
+    to {
+        transform: translateY(-60px);
+        background: rgba(0, 100, 0, 0.8);
+        border-color: #2ecc71;
+    }
+}
+
+@keyframes moveToPlayer {
+    to {
+        transform: translateY(60px);
+        background: rgba(0, 100, 0, 0.8);
+        border-color: #2ecc71;
+    }
+}
+
+.winner-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #f1c40f;
+    font-size: 20px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 5px 10px;
+    border-radius: 10px;
+    animation: pulse 1s infinite;
+    z-index: 20;
+    white-space: nowrap;
+    border: 2px solid #f1c40f;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
